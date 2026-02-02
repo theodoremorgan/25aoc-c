@@ -24,22 +24,12 @@ int main(){
             int next_highest = -1;
             int joltage;
 
-            int index = 0;
-
             // inspect each digit in line
             for (char *p = line; *p != '\0' && *p != '\n'; p++) {
 
                 int digit = *p - '0';
 
                 // if either assignments are empty assign, assign the digit (starting with first_highest)
-                if (first_highest == -1) {
-                    first_highest = digit;
-                    continue;
-                }
-                if (next_highest == -1) {
-                    next_highest = digit;
-                    continue;
-                }
 
                 // if digit is higher than first_highest and not last digit in line
                 if (digit > first_highest && *(p+1) != '\n' && *(p+1) != '\0') {
@@ -47,8 +37,8 @@ int main(){
                     next_highest = -1;
                     continue;
                 }
-                // if digit is higher than next_highest replace it 
-                if (digit > next_highest) {
+
+                if (next_highest == -1 || digit > next_highest) {
                     next_highest = digit;
                     continue;
                 }
