@@ -11,7 +11,7 @@ int main(){
     printf("starting...\n");
 
     printf("opening file...\n");
-    FILE *input = fopen("./data/input.txt", "r");
+    FILE *input = fopen("./data/test.txt", "r");
 
     int linenum = 1;
 
@@ -31,7 +31,7 @@ int main(){
 
                 int digit = *p - '0';
 
-                // if either assignments are empty assign to one of them (starting with first_highest)
+                // if either assignments are empty assign, assign the digit (starting with first_highest)
                 if (first_highest == -1) {
                     first_highest = digit;
                     continue;
@@ -57,11 +57,14 @@ int main(){
 
             joltage = first_highest * 10 + next_highest;
 
+            //printf("First highest: %d\n", first_highest);
+            //printf("Next highest: %d\n", next_highest);
+
             printf("Joltage: %d\n", joltage);
             
             sum += joltage;
 
-            printf("Running Total: %d\n", sum);
+            printf("Running Total: %d\n\n\n", sum);
 
             linenum++;
         }
